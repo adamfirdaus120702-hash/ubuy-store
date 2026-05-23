@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Ubuy Store Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--bg:#faf5ff;
+--card:#ffffff;
+--accent:#7c3aed;
+--accent2:#a855f7;
+--text:#2e1065;
+--muted:#8b5cf6;
+--border:#e9d5ff;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+height:70px;
+background:#ffffffd9;
+backdrop-filter:blur(16px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 24px;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font-family:'Syne',sans-serif;
+font-size:24px;
+font-weight:800;
+color:var(--accent);
+}
+
+.logo span{
+color:var(--accent2);
+}
+
+.nav-badge{
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+color:#fff;
+padding:8px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+}
+
+.hero{
+padding:80px 24px 50px;
+background:linear-gradient(135deg,#c084fc,#f5d0fe);
+position:relative;
+overflow:hidden;
+}
+
+.hero-inner{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+flex:1;
+min-width:300px;
+}
+
+.hero-tag{
+display:inline-block;
+padding:8px 14px;
+background:#ffffff70;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Syne',sans-serif;
+font-size:56px;
+line-height:1.1;
+margin-bottom:18px;
+}
+
+.hero h1 span{
+color:white;
+}
+
+.hero p{
+font-size:16px;
+line-height:1.8;
+max-width:520px;
+margin-bottom:30px;
+}
+
+.cta-row{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-weight:700;
+font-size:14px;
+transition:.2s;
+}
+
+.btn-primary{
+background:var(--accent);
+color:white;
+box-shadow:0 10px 30px rgba(124,58,237,.3);
+}
+
+.btn-primary:hover{
+transform:translateY(-2px);
+}
+
+.btn-secondary{
+background:white;
+color:var(--accent);
+}
+
+.mascot-wrap{
+position:relative;
+}
+
+.floating-glow{
+position:absolute;
+width:260px;
+height:260px;
+background:radial-gradient(circle,#ffffff90,transparent 70%);
+border-radius:50%;
+animation:floatGlow 5s infinite ease-in-out;
+}
+
+@keyframes floatGlow{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.mascot-card img{
+width:260px;
+position:relative;
+z-index:2;
+filter:drop-shadow(0 12px 40px rgba(124,58,237,.3));
+animation:floatBear 4s infinite ease-in-out;
+}
+
+@keyframes floatBear{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.mascot-bubble{
+position:absolute;
+right:-10px;
+top:20px;
+background:white;
+padding:12px 16px;
+border-radius:18px;
+font-size:13px;
+font-weight:700;
+color:var(--accent);
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+z-index:3;
+max-width:180px;
+}
+
+.controls{
+max-width:1100px;
+margin:auto;
+padding:30px 24px;
+}
+
+.search-box input{
+width:100%;
+padding:16px 18px;
+border-radius:16px;
+border:1.5px solid var(--border);
+outline:none;
+font-size:14px;
+}
+
+.products{
+max-width:1100px;
+margin:auto;
+padding:0 24px 70px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.p-card{
+background:var(--card);
+border-radius:24px;
+padding:20px;
+border:1px solid var(--border);
+box-shadow:0 10px 30px rgba(124,58,237,.06);
+transition:.2s;
+}
+
+.p-card:hover{
+transform:translateY(-4px);
+}
+
+.p-header{
+display:flex;
+align-items:center;
+gap:14px;
+margin-bottom:20px;
+}
+
+.p-icon{
+width:58px;
+height:58px;
+border-radius:18px;
+background:#faf5ff;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+}
+
+.p-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.p-title h3{
+font-size:18px;
+font-family:'Syne',sans-serif;
+margin-bottom:4px;
+}
+
+.p-title p{
+font-size:13px;
+color:#6b7280;
+}
+
+.plan-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px;
+background:#faf5ff;
+border-radius:14px;
+margin-bottom:10px;
+}
+
+.plan-name{
+font-size:14px;
+font-weight:600;
+}
+
+.plan-price{
+font-weight:800;
+color:var(--accent);
+}
+
+.order-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+color:white;
+font-weight:700;
+cursor:pointer;
+margin-top:14px;
+}
+
+.admin-actions{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.small-btn{
+flex:1;
+padding:10px;
+border-radius:12px;
+border:none;
+font-weight:700;
+cursor:pointer;
+}
+
+.edit-btn{
+background:#ede9fe;
+color:var(--accent);
+}
+
+.delete-btn{
+background:#fee2e2;
+color:#dc2626;
+}
+
+.admin-toggle{
+position:fixed;
+right:24px;
+bottom:24px;
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+color:white;
+font-size:24px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(124,58,237,.3);
+z-index:100;
+}
+
+.admin-panel{
+position:fixed;
+right:24px;
+bottom:100px;
+width:340px;
+background:white;
+border-radius:24px;
+padding:24px;
+border:1px solid var(--border);
+box-shadow:0 20px 60px rgba(0,0,0,.12);
+display:none;
+z-index:100;
+max-height:85vh;
+overflow:auto;
+}
+
+.admin-panel.open{
+display:block;
+}
+
+.admin-panel h3{
+font-family:'Syne',sans-serif;
+margin-bottom:20px;
+}
+
+.ap-input{
+width:100%;
+padding:13px 14px;
+border-radius:12px;
+border:1px solid var(--border);
+margin-bottom:12px;
+outline:none;
+}
+
+.ap-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+footer{
+padding:60px 24px;
+text-align:center;
+background:linear-gradient(180deg,#faf5ff,#f3e8ff);
+border-top:1px solid var(--border);
+}
+
+footer h3{
+font-family:'Syne',sans-serif;
+font-size:28px;
+margin-bottom:16px;
+color:var(--accent);
+}
+
+footer p{
+max-width:650px;
+margin:auto;
+line-height:1.8;
+color:#6b7280;
+margin-bottom:14px;
+}
+
+.footer-mini{
+font-size:13px;
+color:#9ca3af;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:40px;
+}
+
+.hero-inner{
+text-align:center;
+justify-content:center;
+}
+
+.hero p{
+margin:auto auto 30px;
+}
+
+.cta-row{
+justify-content:center;
+}
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+<div class="logo">u<span>buy</span> store</div>
+<div class="nav-badge">PREMIUM APPS</div>
+</nav>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div class="hero-text">
+<div class="hero-tag">✨ Aman • Murah • Bergaransi</div>
+
+<h1>Langganan <span>Premium</span><br>Harga Bersahabat</h1>
+
+<p>
+Nikmati aplikasi premium favoritmu dengan harga hemat,
+proses cepat, dan pelayanan terpercaya hanya di Ubuy Store.
+</p>
+
+<div class="cta-row">
+<button class="btn btn-primary" onclick="scrollToProducts()">
+Lihat Produk
+</button>
+
+<button class="btn btn-secondary" onclick="openWA()">
+Hubungi Kami
+</button>
+</div>
+</div>
+
+<div class="mascot-wrap">
+<div class="floating-glow"></div>
+
+<div class="mascot-card">
+<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+<div class="mascot-bubble">
+✨ Yuk upgrade pengalaman digital kamu hari ini!
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="controls">
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Cari aplikasi premium...">
+</div>
+</div>
+
+<div class="products" id="products"></div>
+
+<button class="admin-toggle" onclick="toggleAdmin()">
+⚙
+</button>
+
+<div class="admin-panel" id="adminPanel">
+<h3>Admin Dashboard</h3>
+
+<input id="newName" class="ap-input" placeholder="Nama App">
+
+<input id="newCategory" class="ap-input" placeholder="Kategori">
+
+<input id="newLogo" class="ap-input" placeholder="Link Logo">
+
+<input id="newPlan" class="ap-input" placeholder="Nama Paket">
+
+<input id="newPrice" class="ap-input" placeholder="Harga">
+
+<button class="ap-btn" onclick="addProduct()">
+Tambah Produk
+</button>
+</div>
+
+<footer>
+<h3>2026 Ubuy Store</h3>
+
+<p>
+✨ Nikmati pengalaman premium dengan harga terbaik.
+Terima kasih sudah mempercayai Ubuy Store sebagai partner digital premium kamu.
+</p>
+
+<div class="footer-mini">
+Dibuat dengan ❤️ untuk pelanggan premium Indonesia.
+</div>
+</footer>
+
+<script>
+let products = JSON.parse(localStorage.getItem('products')) || [
+{
+name:'Netflix',
+category:'Streaming',
+logo:'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg',
+plans:[
+{
+name:'1 Bulan Private',
+price:'35000'
+}
+]
+},
+{
+name:'Spotify',
+category:'Music',
+logo:'https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg',
+plans:[
+{
+name:'1 Bulan Premium',
+price:'20000'
+}
+]
+},
+{
+name:'ChatGPT Plus',
+category:'AI Tools',
+logo:'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg',
+plans:[
+{
+name:'Sharing 1 Bulan',
+price:'45000'
+}
+]
+}
+];
+
+function renderProducts(){
+
+const wrap = document.getElementById('products');
+const keyword = document.getElementById('searchInput').value.toLowerCase();
+
+wrap.innerHTML='';
+
+products
+.filter(item=>item.name.toLowerCase().includes(keyword))
+.forEach((item,index)=>{
+
+const card = document.createElement('div');
+
+card.className='p-card';
+
+card.innerHTML=`
+<div class="p-header">
+
+<div class="p-icon">
+<img src="${item.logo}">
+</div>
+
+<div class="p-title">
+<h3>${item.name}</h3>
+<p>${item.category}</p>
+</div>
+
+</div>
+
+<div class="plans">
+
+${item.plans.map(plan=>`
+<div class="plan-row">
+<div class="plan-name">${plan.name}</div>
+<div class="plan-price">Rp ${plan.price}</div>
+</div>
+`).join('')}
+
+</div>
+
+<button class="order-btn" onclick="orderProduct('${item.name}')">
+Pesan Sekarang
+</button>
+
+<div class="admin-actions">
+<button class="small-btn edit-btn" onclick="editProduct(${index})">
+Edit
+</button>
+
+<button class="small-btn delete-btn" onclick="deleteProduct(${index})">
+Hapus
+</button>
+</div>
+`;
+
+wrap.appendChild(card);
+
+});
+
+localStorage.setItem('products',JSON.stringify(products));
+}
+
+renderProducts();
+
+function addProduct(){
+
+const name = document.getElementById('newName').value;
+const category = document.getElementById('newCategory').value;
+const logo = document.getElementById('newLogo').value;
+const plan = document.getElementById('newPlan').value;
+const price = document.getElementById('newPrice').value;
+
+if(!name || !price){
+alert('Isi data dulu');
+return;
+}
+
+products.push({
+name,
+category,
+logo,
+plans:[
+{
+name:plan,
+price
+}
+]
+});
+
+renderProducts();
+
+alert('Produk berhasil ditambahkan');
+}
+
+function editProduct(index){
+
+const newName = prompt('Nama App',products[index].name);
+const newPrice = prompt('Harga',products[index].plans[0].price);
+const newLogo = prompt('Logo',products[index].logo);
+const newCategory = prompt('Kategori',products[index].category);
+
+if(newName) products[index].name = newName;
+if(newPrice) products[index].plans[0].price = newPrice;
+if(newLogo) products[index].logo = newLogo;
+if(newCategory) products[index].category = newCategory;
+
+renderProducts();
+
+alert('Produk berhasil diupdate');
+}
+
+function deleteProduct(index){
+
+if(confirm('Hapus produk ini?')){
+products.splice(index,1);
+renderProducts();
+}
+}
+
+function toggleAdmin(){
+
+document.getElementById('adminPanel').classList.toggle('open');
+}
+
+function scrollToProducts(){
+
+document.getElementById('products').scrollIntoView({
+behavior:'smooth'
+});
+}
+
+function orderProduct(name){
+
+window.open(
+`https://wa.me/6281234567890?text=Halo saya ingin order ${name}`,
+'_blank'
+);
+}
+
+function openWA(){
+window.open(
+'https://wa.me/6281234567890',
+'_blank'
+);
+}
+
+
+document.getElementById('searchInput').addEventListener('input',renderProducts);
+</script>
+
+</body>
+</html>
